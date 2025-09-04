@@ -1,0 +1,335 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-12">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h4 class="mb-0">Editar Mapa da Vida</h4>
+      <a href="/" class="btn btn-outline-secondary btn-sm">Voltar</a>
+    </div>
+  </div>
+
+  <!-- Perfil e Projeto -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Perfil & Projeto</h5>
+        <form method="post" class="row g-3">
+          <input type="hidden" name="action" value="update_profile">
+          <div class="col-12">
+            <label class="form-label">Nome</label>
+            <input type="text" name="nome" class="form-control" value="{{ pessoa.nome }}">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Propósito</label>
+            <input type="text" name="proposito" class="form-control" value="{{ pessoa.projeto.proposito }}">
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label">Foco</label>
+            <input type="text" name="area_foco" class="form-control" value="{{ pessoa.projeto.area_foco }}">
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label">Valores (separados por vírgula)</label>
+            <input type="text" name="valores" class="form-control" value="{{ pessoa.projeto.valores | join(', ') }}">
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Salvar</button>
+            <button class="btn btn-outline-secondary" type="reset">Limpar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metas -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="card-title mb-0">Metas</h5>
+        </div>
+
+        <form method="post" class="row g-2 mb-3">
+          <input type="hidden" name="action" value="add_meta">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Nome</label>
+            <input type="text" name="meta_nome" class="form-control" placeholder="ex.: estágio em ciência de dados">
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label">% (0-100)</label>
+            <input type="number" name="meta_valor" class="form-control" min="0" max="100" value="0">
+          </div>
+          <div class="col-12 col-md-3 d-flex align-items-end">
+            <button class="btn btn-primary w-100" type="submit">Adicionar/Atualizar</button>
+          </div>
+        </form>
+
+        {% if pessoa.projeto.metas %}
+          <ul class="list-group">
+            {% for nome, val in pessoa.projeto.metas.items() %}
+              <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <span>{{ nome }}</span>
+                  <span class="text-muted">{{ val }}%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar" style="width: {{ val }}%"></div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">Nenhuma meta definida.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Habilidades Técnicas -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Habilidades Técnicas</h5>
+        <form method="post" class="row g-2 mb-3">
+          <input type="hidden" name="action" value="set_skill">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Habilidade</label>
+            <input type="text" name="habilidade" class="form-control" placeholder="ex.: Programação">
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label">% (0-100)</label>
+            <input type="number" name="habilidade_valor" class="form-control" min="0" max="100" value="0">
+          </div>
+          <div class="col-12 col-md-3 d-flex align-items-end">
+            <button class="btn btn-primary w-100" type="submit">Salvar</button>
+          </div>
+        </form>
+
+        {% if pessoa.habilidades() %}
+          <ul class="list-group">
+          {% for nome, val in pessoa.habilidades().items() %}
+            <li class="list-group-item d-flex justify-content-between">
+              <span>{{ nome }}</span>
+              <span class="text-muted">{{ val }}%</span>
+            </li>
+          {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">Sem habilidades técnicas.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Habilidades Humanas -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Habilidades Humanas</h5>
+        <form method="post" class="row g-2 mb-3">
+          <input type="hidden" name="action" value="add_hab_humana">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Habilidade </label>
+            <input type="text" name="hab_humana_nome" class="form-control" placeholder="ex.: Trabalho em equipe">
+          </div>
+          <div class="col-12 col-md-3 d-flex align-items-end gap-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="hab_humana_tem" id="habHumanaTem">
+              <label class="form-check-label" for="habHumanaTem">Possuo</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-3 d-flex align-items-end">
+            <button class="btn btn-primary w-100" type="submit">Adicionar/Atualizar</button>
+          </div>
+        </form>
+
+        {% if pessoa.habilidades_humanas() %}
+          <ul class="list-group">
+          {% for nome, tem in pessoa.habilidades_humanas().items() %}
+            <li class="list-group-item d-flex justify-content-between">
+              <span>{{ nome }}</span>
+              <span class="badge {% if tem %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+                {{ 100 if tem else 0 }}%
+              </span>
+            </li>
+          {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted mb-0">Sem habilidades humanas.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Eventos -->
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Linha do Tempo — Adicionar Evento</h5>
+        <form method="post" class="row g-2">
+          <input type="hidden" name="action" value="add_event">
+          <div class="col-12 col-md-2">
+            <label class="form-label">Ano (opcional)</label>
+            <input type="number" name="ano" class="form-control" placeholder="ex.: 2025">
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label">Fase</label>
+            <select name="fase" class="form-select">
+              <option value="Infância">Infância</option>
+              <option value="Adolescência">Adolescência</option>
+              <option value="Momento Atual" selected>Momento Atual</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label">Tipo</label>
+            <input type="text" name="tipo" class="form-control" placeholder="educacao, trabalho, projeto...">
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label">Descrição</label>
+            <input type="text" name="descricao" class="form-control" placeholder="Resumo do evento">
+          </div>
+          <div class="col-12 d-flex justify-content-end mt-2">
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </div>
+        </form>
+
+        <hr>
+        <h6 class="mb-2">Eventos por Seção (arraste para mover)</h6>
+        {% set secs = pessoa.eventos_por_secao() %}
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <h6>Infância</h6>
+            <div id="listInf" class="list-group list-group-flush min-vh-25 border rounded p-1">
+              {% for e in secs['Infância'] %}
+                <div class="list-group-item" data-event-id="{{ e.id }}">
+                  <form method="post" class="row g-2 align-items-center">
+                    <input type="hidden" name="action" value="update_event">
+                    <input type="hidden" name="event_id" value="{{ e.id }}">
+                    <div class="col-12">
+                      <input type="text" name="descricao" class="form-control form-control-sm" value="{{ e.descricao }}">
+                    </div>
+                    <div class="col-6">
+                      <input type="text" name="tipo" class="form-control form-control-sm" value="{{ e.tipo }}">
+                    </div>
+                    <div class="col-6">
+                      <select name="fase" class="form-select form-select-sm">
+                        <option value="Infância" selected>Infância</option>
+                        <option value="Adolescência">Adolescência</option>
+                        <option value="Momento Atual">Momento Atual</option>
+                      </select>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                      <button class="btn btn-sm btn-success">Salvar</button>
+                      <button formaction="/edit" formmethod="post" class="btn btn-sm btn-outline-danger" name="action" value="delete_event">Excluir</button>
+                    </div>
+                  </form>
+                </div>
+              {% else %}
+                <div class="text-muted p-2">—</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <h6>Adolescência</h6>
+            <div id="listAdo" class="list-group list-group-flush min-vh-25 border rounded p-1">
+              {% for e in secs['Adolescência'] %}
+                <div class="list-group-item" data-event-id="{{ e.id }}">
+                  <form method="post" class="row g-2 align-items-center">
+                    <input type="hidden" name="action" value="update_event">
+                    <input type="hidden" name="event_id" value="{{ e.id }}">
+                    <div class="col-12">
+                      <input type="text" name="descricao" class="form-control form-control-sm" value="{{ e.descricao }}">
+                    </div>
+                    <div class="col-6">
+                      <input type="text" name="tipo" class="form-control form-control-sm" value="{{ e.tipo }}">
+                    </div>
+                    <div class="col-6">
+                      <select name="fase" class="form-select form-select-sm">
+                        <option value="Infância">Infância</option>
+                        <option value="Adolescência" selected>Adolescência</option>
+                        <option value="Momento Atual">Momento Atual</option>
+                      </select>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                      <button class="btn btn-sm btn-success">Salvar</button>
+                      <button formaction="/edit" formmethod="post" class="btn btn-sm btn-outline-danger" name="action" value="delete_event">Excluir</button>
+                    </div>
+                  </form>
+                </div>
+              {% else %}
+                <div class="text-muted p-2">—</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <h6>Momento Atual</h6>
+            <div id="listAtu" class="list-group list-group-flush min-vh-25 border rounded p-1">
+              {% for e in secs['Momento Atual'] %}
+                <div class="list-group-item" data-event-id="{{ e.id }}">
+                  <form method="post" class="row g-2 align-items-center">
+                    <input type="hidden" name="action" value="update_event">
+                    <input type="hidden" name="event_id" value="{{ e.id }}">
+                    <div class="col-12">
+                      <input type="text" name="descricao" class="form-control form-control-sm" value="{{ e.descricao }}">
+                    </div>
+                    <div class="col-6">
+                      <input type="text" name="tipo" class="form-control form-control-sm" value="{{ e.tipo }}">
+                    </div>
+                    <div class="col-6">
+                      <select name="fase" class="form-select form-select-sm">
+                        <option value="Infância">Infância</option>
+                        <option value="Adolescência">Adolescência</option>
+                        <option value="Momento Atual" selected>Momento Atual</option>
+                      </select>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                      <button class="btn btn-sm btn-success">Salvar</button>
+                      <button formaction="/edit" formmethod="post" class="btn btn-sm btn-outline-danger" name="action" value="delete_event">Excluir</button>
+                    </div>
+                  </form>
+                </div>
+              {% else %}
+                <div class="text-muted p-2">—</div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+        <script>
+          function payload() {
+            const ids = (listId) => Array.from(document.querySelectorAll('#'+listId+' [data-event-id]')).map(el => el.getAttribute('data-event-id'));
+            return { infancia: ids('listInf'), adolescencia: ids('listAdo'), atual: ids('listAtu') };
+          }
+          function wire(listId) {
+            new Sortable(document.getElementById(listId), {
+              group: 'timeline',
+              animation: 150,
+              onEnd: async () => {
+                try {
+                  await fetch('/reorder', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify(payload())
+                  });
+                } catch (e) { console.error(e); }
+              }
+            });
+          }
+          wire('listInf'); wire('listAdo'); wire('listAtu');
+        </script>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <form method="post" class="d-flex justify-content-end mt-3">
+      <input type="hidden" name="action" value="reset_seed">
+      <button class="btn btn-outline-danger">Restaurar Exemplo Padrão</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

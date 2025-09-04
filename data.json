@@ -1,0 +1,124 @@
+{
+  "nome": "Lázaro Vissoto Lorenzi",
+  "ano_nasc": 2005,
+  "idade": 20,
+  "projeto": {
+    "proposito": "Ser um bom profissional, ter uma família saudável, construir meu próprio negócio, possivelmente influenciar e ajudar pessoas",
+    "valores": [
+      "Família",
+      "Respeito"
+    ],
+    "area_foco": "IA + Ciência de Dados",
+    "metas": {
+      "graduação SI": 90,
+      "estágio em ciência de dados (IA)": 0
+    }
+  },
+  "habilidades_tecnicas": {
+    "Programação": 80,
+    "Resolução de Problemas": 60,
+    "Formatar PC": 100,
+    "Ensinar idosos a utilizar tecnologia": 100
+  },
+  "habilidades_humanas": {
+    "Empatia": true,
+    "Sinceridade": true,
+    "Humildade": true,
+    "Paciência": true,
+    "Gosta de ensinar": true
+  },
+  "eventos": [
+    {
+      "ano": 2005,
+      "descricao": "Nascimento",
+      "tipo": "Nascimento",
+      "fase": "Infância",
+      "id": "2249a6dcf5254e478e399cd3e445a324"
+    },
+    {
+      "ano": 2009,
+      "descricao": "Tive o primeiro contato com uma bola é até a foto mais antiga que tenho quando se trata da infancia",
+      "tipo": "pessoal",
+      "fase": "Infância",
+      "id": "e25b0a242c1f459ab7527c203a106878"
+    },
+    {
+      "ano": 2010,
+      "descricao": "Começei a frequentar a escola de futebol, e ganhei minha primeira bicicleta.",
+      "tipo": "pessoal/esports",
+      "fase": "Infância",
+      "id": "c243641001b14193b55c2214aeba8b97"
+    },
+    {
+      "ano": 2012,
+      "descricao": "Lesão no joelho que mudou bastante minha vida; voltei mais para a tecnologia. Isso ocorreu entre a infância e a adolescência.",
+      "tipo": "pessoal",
+      "fase": "Infância",
+      "id": "5ecd38f10299472c9d754cdbe2f454b9"
+    },
+    {
+      "ano": 2016,
+      "descricao": "Entrei no mundo da tecnologia; devido à lesão no joelho, parei de jogar bola.",
+      "tipo": "pessoal",
+      "fase": "Adolescência",
+      "id": "c733eeae48fa45c99203004750c791da"
+    },
+    {
+      "ano": 2017,
+      "descricao": "Entrei no mundo dos jogos online, viciado em FPS.",
+      "tipo": "pessoal",
+      "fase": "Adolescência",
+      "id": "7d56727c39ff41ac9b595ffa5999b7fa"
+    },
+    {
+      "ano": 2019,
+      "descricao": "Entrei no ensino médio; não gostava do que aprendia.",
+      "tipo": "educação",
+      "fase": "Adolescência",
+      "id": "22a5bae7803947cf8004fd49ff4d4a2c"
+    },
+    {
+      "ano": 2021,
+      "descricao": "Me formei no ensino médio e fui atrás de fazer alguma faculdade.",
+      "tipo": "educação",
+      "fase": "Adolescência",
+      "id": "81e4196fbb574e56a0cc374f37889297"
+    },
+    {
+      "ano": 2021,
+      "descricao": "Relacionei ao que gosto (PC e jogos) e entrei no curso de SI.",
+      "tipo": "educação",
+      "fase": "Adolescência",
+      "id": "431d728cc728424495752409bb208218"
+    },
+    {
+      "ano": 2022,
+      "descricao": "Comecei a ser mais curioso sobre o tema: investimentos, negócios e empresas.",
+      "tipo": "pessoal",
+      "fase": "Momento Atual",
+      "id": "2873e7f395874a8286a625f0cdea716a"
+    },
+    {
+      "ano": 2023,
+      "descricao": "Senti que houve um grande amadurecimento pessoal; comecei a conversar com pessoas mais velhas e a buscar entendimento sobre tudo — e sobre mim.",
+      "tipo": "pessoal",
+      "fase": "Momento Atual",
+      "id": "8137a0af6df14d7da1fcea4550e299ed"
+    },
+    {
+      "ano": 2023,
+      "descricao": "Comecei a me desafiar mais; tornei-me mais capaz na área.",
+      "tipo": "desenvolvimento",
+      "fase": "Momento Atual",
+      "id": "460a6e88f52742d19c01035a5d483cd5"
+    },
+    {
+      "ano": 2025,
+      "descricao": "Comecei um projeto que está indo muito bem e tenho mais dois na fila.",
+      "tipo": "projeto",
+      "fase": "Momento Atual",
+      "id": "aae63e9f65eb45b6b6d5a4001a7b59c7"
+    }
+  ],
+  "papel": null
+}
